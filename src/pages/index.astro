@@ -1,0 +1,241 @@
+---
+import Studio from "../layouts/Studio.astro";
+import AppCard from "../components/studio/AppCard.astro";
+import { studio, apps, openSource, principles, developer } from "../data/studio";
+const liveCount = apps.filter((a) => a.status === "live").length;
+---
+<Studio>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="orbs" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="pill enter" style="--d:0ms"><span class="dot"></span> On Google Play · Open source</p>
+        <h1 class="enter" style="--d:80ms">Private, honest apps<br /><span class="gradient-text">built with care.</span></h1>
+        <p class="lead enter" style="--d:160ms">
+          {studio.name} is an independent studio making privacy-first Android apps and open-source tools.
+          No ads, no trackers, no accounts. Just software that does its job and respects you.
+        </p>
+        <div class="cta enter" style="--d:240ms">
+          <a class="btn btn-primary" href="#apps">Explore our apps</a>
+          <a class="btn btn-ghost" href={studio.github}>View on GitHub</a>
+        </div>
+        <dl class="stats enter" style="--d:320ms">
+          <div><dt>{apps.length}</dt><dd>Android apps</dd></div>
+          <div><dt>{openSource.length}</dt><dd>Open-source projects</dd></div>
+          <div><dt>0</dt><dd>Ads or trackers</dd></div>
+        </dl>
+      </div>
+      <div class="hero-art enter" style="--d:120ms" aria-hidden="true">
+        <div class="halo"></div>
+        <img class="mark" src="/aw-mark.svg" alt="" width="300" height="300" />
+        <div class="chip c1"><span class="chip-dot live"></span>{liveCount} live on Google Play</div>
+        <div class="chip c2">🔒 Privacy first</div>
+        <div class="chip c3">{"</>"} Open source</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section class="wrap principles">
+    {principles.map((p, i) => (
+      <div class="principle reveal" style={`--d:${i * 70}ms`}>
+        <span class="num">0{i + 1}</span>
+        <h3>{p.title}</h3>
+        <p class="muted">{p.text}</p>
+      </div>
+    ))}
+  </section>
+
+  <!-- Apps -->
+  <section id="apps" class="section wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Apps</span>
+      <h2>For your phone, without the catch.</h2>
+      <p class="muted">Calm, focused Android apps. Free of ads and tracking, on Google Play or on the way.</p>
+    </div>
+    <div class="cards">
+      {apps.map((app, i) => <div class="reveal" style={`--d:${i * 90}ms`}><AppCard app={app} /></div>)}
+    </div>
+    <p class="more reveal"><a href={studio.play}>See all our apps on Google Play →</a></p>
+  </section>
+
+  <!-- Open source -->
+  <section id="open-source" class="section wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Open source</span>
+      <h2>Code you can read, check and improve.</h2>
+      <p class="muted">We publish tools and apps on GitHub. Privacy claims mean more when anyone can verify them.</p>
+    </div>
+    <div class="cards">
+      {openSource.map((app, i) => <div class="reveal" style={`--d:${i * 90}ms`}><AppCard app={app} /></div>)}
+    </div>
+    <p class="more reveal"><a href={studio.github}>Follow AW Studios on GitHub →</a></p>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section wrap">
+    <div class="about reveal">
+      <div class="about-photo">
+        <img src={developer.photo} alt={`${developer.name}`} width="220" height="220" loading="lazy" />
+      </div>
+      <div>
+        <span class="eyebrow">Behind the studio</span>
+        <h2>{developer.name}</h2>
+        <p class="role">{developer.role}</p>
+        {developer.bio.map((line) => <p class="muted">{line}</p>)}
+        <div class="about-links">
+          {developer.links.map((l) => <a class="btn btn-ghost" href={l.href}>{l.label}</a>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section wrap">
+    <div class="contact reveal">
+      <h2>Questions, ideas, or found a bug?</h2>
+      <p class="muted">We read every email. Usually you'll hear back within a day or two.</p>
+      <a class="btn btn-primary big" href={`mailto:${studio.email}`}>{studio.email}</a>
+    </div>
+  </section>
+</Studio>
+
+<script>
+  // Fade sections up as they scroll into view (skipped when the user prefers less motion).
+  const items = document.querySelectorAll<HTMLElement>(".reveal");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    items.forEach((el) => el.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      }),
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+    );
+    items.forEach((el) => io.observe(el));
+  }
+</script>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: 96px 0 72px; }
+  .hero-inner { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(40px, 6.4vw, 72px); font-weight: 800; margin-bottom: 22px; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 560px; margin: 0; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; margin: 0 0 22px;
+    padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 500;
+    background: rgb(255 255 255 / 0.05); border: 1px solid var(--line); color: #c7d2fe;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 0 rgb(52 211 153 / 0.6); animation: ping 2.2s infinite; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 36px; margin: 44px 0 0; }
+  .stats div { display: flex; flex-direction: column-reverse; }
+  .stats dt { font-size: 32px; font-weight: 700; }
+  .stats dd { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .hero-art { position: relative; height: 420px; display: grid; place-items: center; }
+  .mark { width: min(300px, 70%); height: auto; animation: float 7s ease-in-out infinite; filter: drop-shadow(0 30px 60px rgb(99 102 241 / 0.45)); }
+  .halo {
+    position: absolute; width: 360px; height: 360px; border-radius: 50%;
+    background: conic-gradient(from 0deg, #6366f1, #8b5cf6, #ec4899, #6366f1);
+    filter: blur(80px); opacity: 0.35; animation: spin 18s linear infinite;
+  }
+  .chip {
+    position: absolute; padding: 9px 14px; border-radius: 14px; font-size: 14px; font-weight: 500;
+    background: rgb(17 24 39 / 0.8); border: 1px solid var(--line); backdrop-filter: blur(10px);
+    box-shadow: 0 12px 30px -12px rgb(0 0 0 / 0.6); white-space: nowrap;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .chip-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .chip-dot.live { background: var(--live); }
+  .c1 { top: 14%; left: 2%; animation: float 6s ease-in-out infinite; }
+  .c2 { bottom: 16%; left: 8%; animation: float 7.5s ease-in-out 1s infinite; }
+  .c3 { top: 36%; right: 0; animation: float 6.8s ease-in-out .5s infinite; }
+
+  .orbs { position: absolute; inset: 0; pointer-events: none; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.28; }
+  .o1 { width: 520px; height: 520px; background: #6366f1; top: -200px; left: -160px; animation: drift 20s ease-in-out infinite; }
+  .o2 { width: 440px; height: 440px; background: #8b5cf6; top: 40px; right: -180px; animation: drift 24s ease-in-out -6s infinite reverse; }
+  .o3 { width: 300px; height: 300px; background: #ec4899; bottom: -180px; left: 40%; opacity: 0.14; animation: drift 28s ease-in-out -12s infinite; }
+  .grid-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%);
+    opacity: 0.5;
+  }
+
+  /* ---------- Principles ---------- */
+  .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+  .principle { padding: 24px; border-radius: var(--radius); background: rgb(255 255 255 / 0.025); border: 1px solid var(--line); }
+  .principle h3 { font-size: 18px; margin: 10px 0 6px; }
+  .principle p { margin: 0; font-size: 15px; }
+  .num { font-size: 13px; font-weight: 700; background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ---------- Cards ---------- */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .cards > div { display: flex; }
+  .cards > div > :global(.card) { flex: 1; }
+  .more { margin-top: 26px; }
+  .more a { color: #a5b4fc; font-weight: 600; }
+  .more a:hover { color: #c7d2fe; }
+
+  /* ---------- About ---------- */
+  .about {
+    display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: center;
+    padding: 44px; border-radius: 28px; border: 1px solid var(--line);
+    background: radial-gradient(120% 140% at 0% 0%, rgb(99 102 241 / 0.16), transparent 55%), var(--surface);
+  }
+  .about h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 4px; }
+  .role { margin: 0 0 16px; font-weight: 600; background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+  .about-photo { position: relative; }
+  .about-photo::before { content: ""; position: absolute; inset: -6px; border-radius: 32px; background: var(--gradient); filter: blur(18px); opacity: 0.5; }
+  .about-photo img { position: relative; width: 220px; height: 220px; object-fit: cover; border-radius: 28px; border: 1px solid var(--line); display: block; }
+  .about-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+  /* ---------- Contact ---------- */
+  .contact {
+    text-align: center; padding: 64px 24px; border-radius: 28px; position: relative; overflow: hidden;
+    border: 1px solid rgb(139 92 246 / 0.35);
+    background: radial-gradient(80% 120% at 50% 0%, rgb(139 92 246 / 0.25), transparent 70%), var(--surface);
+  }
+  .contact h2 { font-size: clamp(28px, 4vw, 42px); }
+  .contact p { max-width: 520px; margin: 0 auto 28px; }
+  .big { font-size: 18px; padding: 16px 28px; }
+
+  /* ---------- Motion ---------- */
+  .enter { opacity: 0; animation: enter 0.8s cubic-bezier(.2,.8,.2,1) var(--d, 0ms) forwards; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.8,.2,1) var(--d, 0ms), transform .7s cubic-bezier(.2,.8,.2,1) var(--d, 0ms); }
+  .reveal:global(.in) { opacity: 1; transform: none; }
+  @keyframes enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(60px, 40px) scale(1.08); } }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgb(52 211 153 / 0.6); } 80%, 100% { box-shadow: 0 0 0 10px rgb(52 211 153 / 0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .enter, .reveal { animation: none; opacity: 1; transform: none; transition: none; }
+    .mark, .halo, .chip, .orb, .dot { animation: none; }
+  }
+
+  /* ---------- Layout on smaller screens ---------- */
+  @media (max-width: 960px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-art { height: 320px; order: -1; }
+    .principles { grid-template-columns: repeat(2, 1fr); }
+    .cards { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding-top: 56px; }
+    .principles, .cards { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; padding: 28px; text-align: left; }
+    .about-photo img { width: 140px; height: 140px; }
+    .chip { font-size: 12.5px; }
+    .c3 { display: none; }
+  }
+</style>

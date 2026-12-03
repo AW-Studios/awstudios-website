@@ -1,0 +1,14 @@
+{
+  "rewrites": [
+    { "source": "/lockra", "destination": "https://lockra-website.vercel.app/lockra" },
+    { "source": "/lockra/", "destination": "https://lockra-website.vercel.app/lockra" },
+    { "source": "/lockra/:path*", "destination": "https://lockra-website.vercel.app/lockra/:path*" },
+    { "source": "/securebackup", "destination": "https://secure-backup-site.vercel.app/securebackup" },
+    { "source": "/securebackup/", "destination": "https://secure-backup-site.vercel.app/securebackup" },
+    { "source": "/securebackup/:path*", "destination": "https://secure-backup-site.vercel.app/securebackup/:path*" }
+  ],
+  "redirects": [
+    { "source": "/github", "destination": "https://github.com/AW-Studios", "permanent": false },
+    { "source": "/play", "destination": "https://play.google.com/store/apps/developer?id=AW+Studios", "permanent": false }
+  ]
+}
