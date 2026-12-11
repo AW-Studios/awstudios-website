@@ -2,9 +2,9 @@
 
 export const studio = {
   name: "AW Studios",
-  tagline: "Private, honest apps for Android, and open-source tools.",
+  tagline: "Independent apps for Android and desktop.",
   description:
-    "AW Studios is an independent studio making privacy-first Android apps and open-source software. No ads, no trackers, no accounts.",
+    "AW Studios is an independent studio making privacy-first apps and open-source tools for Android and desktop. No ads, no trackers, no accounts.",
   email: "support@awstudios.dev",
   github: "https://github.com/AW-Studios",
   play: "https://play.google.com/store/apps/developer?id=AW+Studios",
@@ -25,6 +25,48 @@ export type App = {
   links: { label: string; href: string; primary?: boolean }[];
 };
 
+export const featured: (App & { artwork: "sky" | "phone" | "backup"; image: string })[] = [
+  {
+    name: "Skylight",
+    tagline: "A sky that clears as you finish your tasks.",
+    description: "Try the desktop to-do widget in your browser. Each completed task sends a cloud drifting away.",
+    platform: "Windows & Linux",
+    status: "soon",
+    icon: "/skylight/assets/icon.png",
+    links: [{ label: "Try the preview", href: "/skylight", primary: true }],
+    artwork: "sky",
+    image: "/images/skylight-landscape.webp",
+  },
+  {
+    artwork: "phone",
+    image: "/images/lockra-phone.webp",
+    name: "Lockra",
+    tagline: "Lock your apps. Keep your notifications private.",
+    description:
+      "Put a separate PIN on selected apps and hide sensitive notification previews on Android.",
+    platform: "Android",
+    status: "soon",
+    icon: "/lockra/favicon.svg",
+    links: [{ label: "Explore Lockra", href: "/lockra", primary: true }],
+  },
+  {
+    artwork: "backup",
+    image: "/images/secure-backup.webp",
+    name: "Secure Backup",
+    tagline: "Encrypted backups you can actually restore",
+    description:
+      "Encrypt folders on your computer, keep a copy in Drive, and verify each file when you restore it.",
+    platform: "Windows & Linux",
+    status: "open-source",
+    icon: null,
+    tint: ["#0EA5E9", "#6366F1"],
+    links: [
+      { label: "Explore Secure Backup", href: "/securebackup", primary: true },
+      { label: "Source", href: "https://github.com/abdulwalidal/secure-backup" },
+    ],
+  },
+];
+
 /** Apps for people: what we ship on Google Play (and soon will). */
 export const apps: App[] = [
   {
@@ -36,16 +78,6 @@ export const apps: App[] = [
     status: "live",
     icon: "/images/wird.png",
     links: [{ label: "Get it on Google Play", href: "https://play.google.com/store/apps/details?id=io.wird.app", primary: true }],
-  },
-  {
-    name: "Lockra",
-    tagline: "Lock your apps. Keep your notifications private.",
-    description:
-      "A privacy-first app lock with its own PIN, private notifications, a privacy check and lend mode. Built for Samsung Galaxy.",
-    platform: "Android",
-    status: "soon",
-    icon: "/lockra/favicon.svg",
-    links: [{ label: "Learn more", href: "/lockra", primary: true }],
   },
   {
     name: "Fenn",
@@ -62,20 +94,6 @@ export const apps: App[] = [
 
 /** Open source: code anyone can read, use and improve. */
 export const openSource: App[] = [
-  {
-    name: "Secure Backup",
-    tagline: "Encrypted backups you can actually restore",
-    description:
-      "Zero-knowledge desktop backup for Windows and Linux. Folders are encrypted with AES-256-GCM on your computer before anything is synced.",
-    platform: "Rust · Windows & Linux · MIT",
-    status: "open-source",
-    icon: null,
-    tint: ["#0EA5E9", "#6366F1"],
-    links: [
-      { label: "Website", href: "/securebackup", primary: true },
-      { label: "Source", href: "https://github.com/abdulwalidal/secure-backup" },
-    ],
-  },
   {
     name: "PeekID",
     tagline: "Know who messaged you. Never what they said.",
