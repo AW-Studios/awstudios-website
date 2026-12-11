@@ -1,5 +1,8 @@
 {
   "rewrites": [
+    { "source": "/skylight", "destination": "https://abdulwalidal.github.io/skylight-website/index.html" },
+    { "source": "/skylight/", "destination": "https://abdulwalidal.github.io/skylight-website/index.html" },
+    { "source": "/skylight/:path*", "destination": "https://abdulwalidal.github.io/skylight-website/:path*" },
     { "source": "/lockra", "destination": "https://lockra-website.vercel.app/lockra" },
     { "source": "/lockra/", "destination": "https://lockra-website.vercel.app/lockra" },
     { "source": "/lockra/:path*", "destination": "https://lockra-website.vercel.app/lockra/:path*" },
