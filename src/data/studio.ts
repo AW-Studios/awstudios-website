@@ -77,7 +77,10 @@ export const apps: App[] = [
     platform: "Android",
     status: "live",
     icon: "/images/wird.png",
-    links: [{ label: "Get it on Google Play", href: "https://play.google.com/store/apps/details?id=io.wird.app", primary: true }],
+    links: [
+      { label: "Website", href: "/wird", primary: true },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=io.wird.app" },
+    ],
   },
   {
     name: "Fenn",
